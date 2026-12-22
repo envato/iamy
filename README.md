@@ -93,6 +93,9 @@ By default, iamy will use a simple heuristic (does it end with an ID, eg -ABCDEF
 This behaviour is good enough for some cases, but if you want slower but more accurate matching pass `--accurate-cfn`
 to enumerate all cloudformation stacks and resources to determine exactly which resources are managed.
 
+`--accurate-cfn` works with both `pull` and `push`, so it can go in `.iamy-flags`. Resources that only look like
+cloudformation resources (by name) but belong to no stack are no longer skipped, so `push` will propose deleting them.
+
 ## Inspiration and similar tools
 - https://github.com/percolate/iamer
 - https://github.com/hashicorp/terraform
