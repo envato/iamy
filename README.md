@@ -13,7 +13,8 @@ Features added to this fork include:
 - .iamy-version file support, [Original PR](https://github.com/99designs/iamy/pull/63)
 - Flags to skip resources by tag (`--skip-tagged the-tag-name` and `--skip-cfn-tagged`)
 - .iamy-flags file support for default flags. Flags are appended to command line supplied flags. Example .iamy-flags file
-  contents: `--skip-tagged=iamy-ignore`.
+  contents: `--skip-tagged=iamy-ignore`. Don't also pass a boolean flag from this file on the command line: iamy
+  will exit with `flag '...' cannot be repeated`.
 - `iamy fmt`, which formats files to match the result of `iamy pull`
 - Add support for specifying [MaxSessionDuration](https://aws.amazon.com/about-aws/whats-new/2018/03/longer-role-sessions/) on a role
 
@@ -93,8 +94,16 @@ By default, iamy will use a simple heuristic (does it end with an ID, eg -ABCDEF
 This behaviour is good enough for some cases, but if you want slower but more accurate matching pass `--accurate-cfn`
 to enumerate all cloudformation stacks and resources to determine exactly which resources are managed.
 
-`--accurate-cfn` works with both `pull` and `push`, so it can go in `.iamy-flags`. Resources that only look like
-cloudformation resources (by name) but belong to no stack are no longer skipped, so `push` will propose deleting them.
+`--accurate-cfn` works with both `pull` and `push`. Set it in `.iamy-flags` so both commands always use the same mode.
+When the flag is set, resources that only look like cloudformation resources (by name) but belong to no stack are
+treated as unmanaged, so `push` will propose deleting them. Tag and path filters still apply.
+
+Before the first `push` with the flag, run `iamy pull --accurate-cfn --delete`. This removes YAML files for stack
+resources that an earlier pull without the flag wrote. Otherwise `push` proposes creating those resources and stops
+part way when the create fails.
+
+Accurate matching only reads stacks in the current region, and skips stacks in some failed or in-progress states
+(for example `DELETE_FAILED` and `UPDATE_FAILED`). IAM resources from those stacks are treated as unmanaged.
 
 ## Inspiration and similar tools
 - https://github.com/percolate/iamer
