@@ -98,7 +98,7 @@ to enumerate all cloudformation stacks and resources to determine exactly which 
 When the flag is set, resources that only look like cloudformation resources (by name) but belong to no stack are
 treated as unmanaged, so `push` will propose deleting them. Tag and path filters still apply.
 
-Before the first `push` with the flag, run `iamy pull --accurate-cfn --delete`. This removes YAML files for stack
+After adding the flag to `.iamy-flags`, run `iamy pull --delete` before the first `push`. This removes YAML files for stack
 resources that an earlier pull without the flag wrote. Otherwise `push` proposes creating those resources and stops
 part way when the create fails.
 
