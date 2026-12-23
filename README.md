@@ -33,6 +33,8 @@ brew install envato/envato-iamy/iamy
 
 Under active development, pull requests welcome.  Open issues for discussions please.
 
+Maintained by the Internal Platform team (#internal-platform-team on Slack).
+
 ## How it works
 
 IAMy has two main subcommands.
