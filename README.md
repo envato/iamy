@@ -33,7 +33,7 @@ brew install envato/envato-iamy/iamy
 
 Under active development, pull requests welcome.  Open issues for discussions please.
 
-Maintained by the Internal Platform team (#internal-platform-team on Slack).
+Maintained by the Internal Platform team. For help, ask in #gpet-helpline on Slack.
 
 ## How it works
 
