@@ -14,7 +14,7 @@ type resourceGroupsTaggingAPIClient struct {
 }
 
 func newResourceGroupsTaggingAPIClient(sess *session.Session) *resourceGroupsTaggingAPIClient {
-	// Force us of us-east-1 otherwise tags will not be returned for global resources
+	// Force use of us-east-1 otherwise tags will not be returned for global resources
 	return &resourceGroupsTaggingAPIClient{
 		resourcegroupstaggingapi.New(sess, aws.NewConfig().WithRegion("us-east-1")),
 	}
