@@ -94,10 +94,10 @@ func (c *cfnClient) PopulateMangedResourceData() error {
 					}
 					resType := CfnResourceType(*resource.ResourceType)
 					if resType == "AWS::IAM::ManagedPolicy" {
-						resType = CfnIamPolicy // we dont care about the distinction as they are both in the "policy" namespace
+						resType = CfnIamPolicy // we don't care about the distinction as they are both in the "policy" namespace
 					}
 					name := *resource.PhysicalResourceId
-					// Dont know why, but some physical ids are arns, instead of names...
+					// Don't know why, but some physical ids are arns, instead of names...
 					if strings.HasPrefix(*resource.PhysicalResourceId, "arn:aws:iam") {
 						parts := strings.Split(*resource.PhysicalResourceId, "/")
 						name = parts[len(parts)-1]
